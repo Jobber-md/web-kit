@@ -1,5 +1,16 @@
 # @jobber-space/i18n
 
+## 0.0.7
+
+### Patch Changes
+
+- 3861ba2: `i18n-messages` (and `withI18n` of `@jobber-space/i18n-next`) writes one more file into an app's catalog, `.i18n/catalogs/index.mjs`: every locale's catalog under its code, `{ de, fr }`, the JSON imported with its type. Nothing else it writes changes; an app's `.i18n/` is not in git, so a project has nothing to commit.
+- 0e23483: The compiler of texts is a module too, `@jobber-space/i18n/compiler`: `compileMessages({ root, workspace })`, `watchMessages(…)` and `describeOwner(root)`, what `i18n-messages` runs, for a script or a bundler's config. `i18n-messages` writes the same files as before; with `--watch` it also watches the texts of the workspace's packages an app joins into its catalog, not only the app's own.
+  
+  A project of one package whose `pnpm-workspace.yaml` lists no packages (only pnpm's settings, such as `overrides`) is that package, as without the file: it had no owner of texts, and `i18n-messages` failed with "owns no texts and joins none".
+- f87da76: What `i18n-messages` writes changes for a package that owns texts, depends on `@jobber-space/i18n-next` and not on `@jobber-space/i18n`, and takes its locales from no package that stands for the engine: its `src/generated/values.ts` adds the keys to `@jobber-space/i18n-next` (`declare module '@jobber-space/i18n-next'`), which re-exports the engine, where it named `@jobber-space/i18n`, which didn't resolve there. An app in that case gets the same change. Every other package writes what it did.
+- eb6f866: `watchMessages` (and `i18n-messages --watch`, `withI18n` under `next dev`) starts watching the texts before its first compile: a text saved while that compile ran was not compiled until the next change. What it writes is the same.
+
 ## 0.0.6
 
 ### Patch Changes
